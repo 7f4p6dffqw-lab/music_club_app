@@ -43,11 +43,13 @@ export function Button({
   onClick,
   variant = "primary",
   className = "",
+  disabled = false,
 }: {
   children: ReactNode;
   onClick?: () => void;
   variant?: "primary" | "danger" | "ghost";
   className?: string;
+  disabled?: boolean;
 }) {
   const styles = {
     primary: { background: "var(--accent)", color: "#fff" },
@@ -57,7 +59,8 @@ export function Button({
   return (
     <button
       onClick={onClick}
-      className={`px-4 py-2 rounded-lg text-sm font-medium transition-opacity hover:opacity-80 ${className}`}
+      disabled={disabled}
+      className={`px-4 py-2 rounded-lg text-sm font-medium transition-opacity hover:opacity-80 disabled:opacity-40 ${className}`}
       style={styles[variant]}
     >
       {children}
