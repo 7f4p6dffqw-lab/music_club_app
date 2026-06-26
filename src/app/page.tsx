@@ -44,7 +44,7 @@ export default function Home() {
     if (!val || val === "個人練習") return;
     const band = bands.find((b) => b.name === val);
     if (band) {
-      setOthers([...new Set(band.members)]);
+      setOthers(Array.from(new Set<string>(band.members)));
       setLeader(band.leader);
     }
   };
@@ -73,7 +73,7 @@ export default function Home() {
         joinedAt: new Date(),
       });
       alert("記録完了！");
-      setLeader(""); setOthers("" as unknown as string[]); setOthers([]); setSelectedBand("");
+      setLeader(""); setOthers([]); setSelectedBand("");
     } finally {
       setLoading(false);
     }
