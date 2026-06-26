@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface:   #0f0f14;
+  --card:      #1a1a24;
+  --elevated:  #22222f;
+  --border:    #2e2e3f;
+  --accent:    #7c6af7;
+  --accent-light: #a599ff;
+  --muted:     #6b6b80;
+  --fg:        #e8e8f0;
+  --fg-sub:    #a0a0b8;
+}
+
+html, body {
+  background-color: var(--surface);
+  color: var(--fg);
+  min-height: 100vh;
+}
+
+/* スクロールバー */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--card); }
+::-webkit-scrollbar-thumb { background: var(--accent-dim, #3d3680); border-radius: 2px; }
+
+/* details の矢印をカスタム */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
